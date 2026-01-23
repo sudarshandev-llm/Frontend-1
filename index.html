@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALUM | Apple‑Grade 3D Portfolio</title>  <!-- Fonts -->  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">  <!-- Three.js -->  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>  <!-- GSAP -->  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+    body {
+      background: radial-gradient(circle at top, #0a1a22, #000);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    /* ---------- HERO ---------- */
+    header {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1600px;
+    }
+
+    .hero-card {
+      width: 380px;
+      height: 460px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
+      backdrop-filter: blur(22px);
+      border-radius: 30px;
+      padding: 34px;
+      transform-style: preserve-3d;
+      box-shadow: 0 80px 200px rgba(0,0,0,0.9);
+    }
+
+    .hero-card h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      transform: translateZ(60px);
+    }
+
+    .hero-card p {
+      margin: 16px 0 28px;
+      opacity: 0.85;
+      transform: translateZ(40px);
+    }
+
+    .tags { transform: translateZ(30px); }
+
+    .tag {
+      display: inline-block;
+      padding: 7px 18px;
+      margin: 6px 6px 0 0;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(12px);
+    }
+
+    /* ---------- APPLE LIQUID BUTTON ---------- */
+    .btn {
+      margin-top: 30px;
+      display: inline-block;
+      padding: 15px 38px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #fff, #dcdcdc);
+      color: #000;
+      font-weight: 600;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transform: translateZ(35px);
+      box-shadow: 0 18px 50px rgba(255,255,255,0.3);
+    }
+
+    .btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--x) var(--y), rgba(255,255,255,0.9), transparent 40%);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .btn:hover::after { opacity: 1; }
+
+    /* ---------- SECTIONS ---------- */
+    section {
+      padding: 140px 10%;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 50px;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 40px;
+    }
+
+    .project-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.04));
+      backdrop-filter: blur(18px);
+      border-radius: 26px;
+      padding: 32px;
+      box-shadow: 0 60px 160px rgba(0,0,0,0.8);
+      transform-style: preserve-3d;
+    }
+
+    footer {
+      text-align: center;
+      padding: 60px 20px;
+      opacity: 0.65;
+    }
+  </style></head>
+<body><canvas id="bg"></canvas>
+
+<header>
+  <div class="hero-card" id="card">
+    <h1>ALUM</h1>
+    <p>AI • Web • LLM Engineer<br/>Apple‑grade 3D experiences</p><div class="tags">
+  <span class="tag">AI</span>
+  <span class="tag">Frontend</span>
+  <span class="tag">LLM</span>
+  <span class="tag">3D UI</span>
+</div>
+
+<a href="#projects" class="btn" id="liquidBtn">View Projects</a>
+
+  </div>
+</header><section id="projects">
+  <h2>Signature Projects</h2>
+  <div class="projects">
+    <div class="project-card">Alum Code Editor – 3D Web IDE</div>
+    <div class="project-card">AI Assistant – LLM UX</div>
+    <div class="project-card">Analytics Dashboard – Motion UI</div>
+  </div>
+</section><footer>
+  © 2026 ALUM • Designed like Apple, built like a Sigma 🗿
+</footer><script>
+/* ---------- THREE.JS BACKGROUND ---------- */
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, 0.1, 1000);
+camera.position.z = 4;
+
+const renderer = new THREE.WebGLRenderer({ canvas: bg, alpha: true });
+renderer.setSize(innerWidth, innerHeight);
+
+const geometry = new THREE.IcosahedronGeometry(1.4, 1);
+const material = new THREE.MeshStandardMaterial({ color: 0x88ccff, metalness: 0.6, roughness: 0.2, wireframe: true });
+const orb = new THREE.Mesh(geometry, material);
+scene.add(orb);
+
+const light = new THREE.PointLight(0xffffff, 1);
+light.position.set(3,3,3);
+scene.add(light);
+
+function animate() {
+  requestAnimationFrame(animate);
+  orb.rotation.x += 0.002;
+  orb.rotation.y += 0.003;
+  renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+  camera.aspect = innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+/* ---------- HERO TILT ---------- */
+const card = document.getElementById('card');
+document.addEventListener('mousemove', e => {
+  const x = (innerWidth / 2 - e.clientX) / 35;
+  const y = (innerHeight / 2 - e.clientY) / 35;
+  card.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+});
+
+/* ---------- LIQUID BUTTON ---------- */
+const btn = document.getElementById('liquidBtn');
+btn.addEventListener('mousemove', e => {
+  const rect = btn.getBoundingClientRect();
+  btn.style.setProperty('--x', `${e.clientX - rect.left}px`);
+  btn.style.setProperty('--y', `${e.clientY - rect.top}px`);
+});
+
+/* ---------- GSAP SCROLL ---------- */
+gsap.registerPlugin(ScrollTrigger);
+
+gsap.from('.project-card', {
+  scrollTrigger: {
+    trigger: '.projects',
+    start: 'top 80%'
+  },
+  y: 80,
+  opacity: 0,
+  stagger: 0.2,
+  duration: 1.2,
+  ease: 'power3.out'
+});
+</script></body>
+</html>
