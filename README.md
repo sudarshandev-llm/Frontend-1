@@ -29,10 +29,6 @@ Serve locally over HTTP and open `index.html`:
 python -m http.server 8000
 ```
 
-## What I Learned
-
-_To be added by Sudarshan Hadmode._
-
 ## Credits
 
 Created by Sudarshan Hadmode.
