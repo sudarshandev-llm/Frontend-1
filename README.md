@@ -1,60 +1,42 @@
-<div align="center">
-  <h1>🌀 ALUM — 3D Portfolio</h1>
-  <h3>Interactive Developer Portfolio</h3>
-  <br/>
-  <p>
-    <a href="https://sudarshandev-llm.github.io/Frontend-1/" target="_blank">
-      <img src="https://img.shields.io/badge/🚀-Live%20Demo-6C63FF?style=for-the-badge&logo=githubpages&logoColor=white"/>
-    </a>
-  </p>
-  <p>
-    <img src="https://img.shields.io/github/last-commit/sudarshandev-llm/Frontend-1?style=flat-square&color=6C63FF"/>
-    <img src="https://img.shields.io/github/repo-size/sudarshandev-llm/Frontend-1?style=flat-square&color=6C63FF"/>
-    <img src="https://img.shields.io/github/languages/top/sudarshandev-llm/Frontend-1?style=flat-square&color=6C63FF"/>
-    <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"/>
-    <img src="https://img.shields.io/badge/Three.js-3D-000000?style=flat-square&logo=three.js"/>
-    <img src="https://img.shields.io/badge/GSAP-animations-00D084?style=flat-square&logo=greensock"/>
-  </p>
-</div>
+# ALUM 3D Portfolio Mockup
+
+Experimental responsive portfolio landing page mockup built with Three.js, HTML5, and CSS3.
+
+**Live Demo:** [https://sudarshandev-llm.github.io/Frontend-1/](https://sudarshandev-llm.github.io/Frontend-1/)
+
+> **Screenshot:** _Add a screenshot of the landing page here._
 
 ---
 
-## 📋 Overview
+## Features
 
-An Apple-grade 3D interactive portfolio page for the **ALUM** brand. Features a rotating icosahedron wireframe background, glassmorphism hero card with 3D tilt effect, and GSAP scroll-triggered animations.
+- Minimalist landing page concept featuring an interactive Three.js WebGL canvas.
+- Responsive hero layout and sample project cards (*note: listed card names are UI mockup concepts, not separate shipped products*).
 
-### 🎯 Features
+## Tech Stack
 
-| Feature | Description |
-|---------|-------------|
-| 🔷 **3D Wireframe** | Rotating icosahedron with Three.js |
-| 🎭 **Tilt Effect** | Apple-style glassmorphism card with mouse tracking |
-| 🔵 **Liquid Button** | Dynamic radial gradient following cursor |
-| 📜 **Scroll Animations** | GSAP scroll-triggered reveals |
-| 🎨 **Dark Theme** | Premium dark gradient aesthetic |
+- HTML5, CSS3, JavaScript, Three.js (CDN), GitHub Pages
 
----
+## System Architecture
 
-## 🚀 Live Demo
+Single static HTML file (`index.html`) with inline styles and Three.js scene script — zero build step.
 
-**👉 [Visit ALUM Portfolio](https://sudarshandev-llm.github.io/Frontend-1/)**
+## Getting Started
 
----
+Serve locally over HTTP and open `index.html`:
 
-## 🛠️ Tech Stack
+```bash
+python -m http.server 8000
+```
 
-- **Three.js** — 3D rendering
-- **GSAP** — Scroll animations
-- **HTML5/CSS3** — Structure & styling
+## What I Learned
 
----
+_To be added by Sudarshan Hadmode._
 
-## 📄 License
+## Credits
 
-Distributed under the **MIT License**.
+Created by Sudarshan Hadmode.
 
----
+## License
 
-<div align="center">
-  <sub>Built with ❤️ by <strong>ALUM / Team Alum</strong></sub>
-</div>
+Licensed under the [MIT License](LICENSE).
